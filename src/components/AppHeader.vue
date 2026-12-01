@@ -1,36 +1,37 @@
 <script setup lang="ts">
-
-interface NavItem {
-  name: string;
-  link: string;
-}
-
-const navItems: NavItem[] = [
-    { name: 'Service', link: '/' },
-    { name: 'Features', link: '/' },
-    { name: 'Resources', link: '/' },
-    { name: 'Contact', link: '/' },
-];
+import { useCurrencyStore } from '@/stores/currency';
+const store = useCurrencyStore();
+const logoUrl = import.meta.env.BASE_URL + 'img/currency-monitor.svg';
 </script>
 
 <template>
-  <header class="text-light bg-dark font-primary py-6 flex items-center border-b border-light border-opacity-25 w-full flex-wrap">
-    <a href="/"><img src="/img/logo.svg" alt="Logo" class="lg:h-6 h-5 lg:mr-16" /></a>
-
-    <nav class="order-3 lg:order-2 mt-6 lg:mt-0 w-full lg:w-auto">
-      <ul class="w-full flex text-md font-light justify-between lg:justify-start lg:gap-14 opacity-90">
-        <li v-for="(item, index) in navItems" :key="index">
-          <a class="hover:underline" :href="item.link">{{ item.name }}</a>
-        </li>
-      </ul>
-    </nav>
-
-    <div class="ml-auto flex items-center gap-5 lg:gap-10 order-2 lg:order-3">
-      <button class="hover:underline opacity-90 font-light">Login</button>
-      <button class="border border-light border-opacity-50 rounded-full px-8 py-4 font-semibold hover:bg-light hover:bg-opacity-10 transition-colors">Signup
-      </button>
+  <header class="app-header">
+    <div class="shell header-content">
+      <a href="#overview" class="brand"
+        ><img :src="logoUrl" width="24" height="24" alt="" />Currency Monitor</a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#overview" class="nav-overview">Overview</a>
+        <a href="#history">Historical rates</a>
+        <a href="#market">Market</a>
+      </nav>
+      <div class="header-actions">
+        <button
+          type="button"
+          class="button"
+          :aria-label="
+            store.theme === 'dark'
+              ? 'Switch to light theme'
+              : 'Switch to dark theme'
+          "
+          @click="store.theme = store.theme === 'dark' ? 'light' : 'dark'"
+        >
+          {{ store.theme === 'dark' ? 'Light' : 'Dark' }}
+        </button>
+        <a class="button github" href="https://github.com/urateb/valora"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </div>
     </div>
   </header>
 </template>
-
-<style scoped></style>

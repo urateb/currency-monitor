@@ -1,60 +1,46 @@
 <script setup lang="ts">
-import { Currency } from '@/types/currency';
+import { computed } from 'vue';
 import Select from 'primevue/select';
+import { currencyName } from '@/domain/rates';
 
-const props = defineProps<{
-  modelValue: string;
-}>();
-
-const emit = defineEmits(["update:modelValue"]);
-
-const currencies: Currency[]= [
-  { name: 'Swiss Franc', code: 'CHF', flag: 'ch' },
-  { name: 'US Dollars', code: 'USD', flag: 'us' },
-  { name: 'Euro', code: 'EUR', flag: 'eu' },
-];
-
+const model = defineModel<string>({ required: true });
+const props = defineProps<{ id: string; codes: string[]; label: string }>();
+const options = computed(() =>
+  [...new Set([...props.codes, model.value])].sort().map((code) => ({
+    code,
+    name: currencyName(code),
+  })),
+);
 </script>
+
 <template>
   <Select
-    :modelValue="currencies.find(c => c.code === props.modelValue)"
-    :options="currencies"
-    optionLabel="code"
-    class="w-30 md:w-[105px]"
+    v-model="model"
+    :input-id="id"
+    :options="options"
+    option-label="code"
+    option-value="code"
+    :filter-fields="['code', 'name']"
+    filter
+    auto-filter-focus
+    filter-placeholder="Search currencies"
+    :filter-input-props="{ 'aria-label': 'Search currencies' }"
+    :aria-label="label"
     unstyled
-    pt:root="flex items-center border border-grey-dark rounded-lg py-2 px-3 cursor-pointer bg-grey-medium"
-    pt:overlay="pl-3 pt-1 bg-grey-medium border border-grey-dark rounded-lg"
-    @update:modelValue="val => emit('update:modelValue', val.code)"
+    :pt="{
+      root: 'currency-select',
+      label: 'code',
+      dropdown: 'select-chevron',
+      overlay: 'select-menu',
+      pcFilter: { root: 'field select-search' },
+      listContainer: 'select-scroll',
+      option: 'select-option',
+      emptyMessage: 'select-empty',
+    }"
   >
-    <template #value="{ value }">
-      <div class="flex items-center text-sm font-tertiary">
-        <img
-          :alt="value.name"
-          src="https://primefaces.org/cdn/primevue/images/flag/flag_placeholder.png"
-          :class="`flag mr-2 flag-${value.flag}`"
-          style="width: 18px"
-        />
-        <span>{{ value.code }}</span>
-      </div>
-    </template>
-
     <template #option="{ option }">
-      <div class="flex items-center text-sm text-light font-tertiary py-1.5 cursor-pointer">
-        <img
-          :alt="option.name"
-          src="https://primefaces.org/cdn/primevue/images/flag/flag_placeholder.png"
-          :class="`flag mr-2 flag-${option.flag}`"
-          style="width: 18px"
-        />
-        <span>{{ option.code }}</span>
-      </div>
+      <span class="code">{{ option.code }}</span
+      ><span class="muted">{{ option.name }}</span>
     </template>
-
-    <template #dropdownicon>
-      <i class="pi pi-angle-down ml-3 mt-1"></i>
-    </template>
-
   </Select>
 </template>
-
-<style scoped></style>

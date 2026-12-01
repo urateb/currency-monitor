@@ -1,29 +1,27 @@
 {
-  "name": "valora",
+  "name": "currency-monitor",
   "version": "0.0.0",
   "private": true,
+  "description": "Monitor ECB exchange rates, compare historical performance, and convert currencies.",
   "type": "module",
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
+    "test:unit": "node --experimental-strip-types --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
-    "lint": "eslint . --fix",
-    "format": "prettier --write src/"
+    "lint": "eslint .",
+    "format": "prettier --write src/ tests/ e2e/ playwright.config.ts eslint.config.ts"
   },
   "dependencies": {
-    "@primeuix/themes": "^1.2.3",
-    "@tailwindcss/postcss": "^4.1.13",
     "chart.js": "^4.5.0",
     "pinia": "^3.0.3",
-    "primeicons": "^7.0.0",
     "primevue": "^4.3.9",
-    "tailwindcss-primeui": "^0.6.1",
     "vue": "^3.5.18"
   },
   "devDependencies": {
